@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""FlikWing 483 - CAD build (CadQuery).
+"""FlikkWing 483 - CAD build (CadQuery).
 
-Run from the project root:   .venv/bin/python cad/flikwing.py
-Outputs:  out/step/*.step        parts in assembly position + FlikWing_assembly.step
+Run from the project root:   .venv/bin/python cad/flikkwing.py
+Outputs:  out/step/*.step        parts in assembly position + FlikkWing_assembly.step
           out/stl/<material>/    parts in PRINT orientation (bed face on z = 0)
           out/parts.json         tessellated assembly for the 3D preview + report data
 
@@ -23,7 +23,7 @@ from cadquery import Vector, Edge, Wire, Solid, Face
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import geom as G  # noqa: E402
-from flikwing_params import *  # noqa: E402,F401,F403
+from flikkwing_params import *  # noqa: E402,F401,F403
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "out")
@@ -850,7 +850,7 @@ def main():
             "12_joint_key_x16": (key, "PLA", BLACK, [(Y, 90)], (0, 85, 0)),
             "14_hinge_link_x8": (link, "TPU", BLACK, link_flat, (0, 60, 30)),
         })
-    asm = cq.Assembly(name="FlikWing_483")
+    asm = cq.Assembly(name="FlikkWing_483")
     report, tess = [], []
     for name, (shape, mat, col, rot, ex) in sorted(parts.items()):
         assert shape.isValid(), name
@@ -872,7 +872,7 @@ def main():
         print("%-20s %-11s vol %7.2f cm3  area %7.1f cm2  print %5.1f x %5.1f x %5.1f  bed %5.1f @%d" % (
             name, mat, shape.Volume() / 1000, shape.Area() / 100, bb.xlen, bb.ylen, bb.zlen, fit[0], fit[1]))
     if only != "core":
-        asm.save(os.path.join(OUT, "step", "FlikWing_assembly.step"))
+        asm.save(os.path.join(OUT, "step", "FlikkWing_assembly.step"))
         export_winglet_template(os.path.join(OUT, "winglet_template.dxf"))
     geo = dict(span=G.SPAN, area_dm2=round(G.AREA / 1e4, 2), mac=round(G.MAC, 1), x_np=round(G.X_NP, 1), x_cg=round(G.X_CG, 1),
                le_sweep=round(math.degrees(G.LE_SWEEP), 1), root_chord=round(G.chord(0), 1), tip_chord=round(G.chord(G.F), 1),

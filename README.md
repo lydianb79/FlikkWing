@@ -1,10 +1,10 @@
-# FlikWing 483
+# FlikkWing 483
 
 A 3D-printable replica of the Alight Wing **Flik** FPV flying wing: 483 mm span, pusher, DJI O4 Lite inside the
 pod, a 1404 motor and a Tattu 3S 750. Designed for the Bambu Lab A1 in LW-PLA and PLA, with vase-mode wings, a
 battery deck and a tray that keep the O4 Lite inside the fuselage.
 
-![FlikWing 483](docs/images/hero.png)
+![FlikkWing 483](docs/images/hero.png)
 
 > **Unofficial.** The shape was measured from photographs of a real Flik (`reference/photos/`, scaled by the
 > 483 mm span). It is not affiliated with or endorsed by Alight Wing, and it is for your own use. The original EPP
@@ -14,7 +14,7 @@ battery deck and a tray that keep the O4 Lite inside the fuselage.
 > the A1, but nothing has been printed or flown yet. Weights come from the slicer, the centre of gravity
 > is calculated. Treat the first build as a prototype.
 
-| | Flik (published / measured) | FlikWing 483 |
+| | Flik (published / measured) | FlikkWing 483 |
 |---|---|---|
 | Wingspan | 483 mm | 483 mm over the winglets |
 | Length with motor | 305 mm | 306 mm |
@@ -65,10 +65,10 @@ with a 0.4 mm nozzle.
 
 | Project | Content | Mode |
 |---|---|---|
-| `FlikWing_1_Wings_LW-PLA_spiral-vase.3mf` | Inner wings, outer wings (4 plates) | LW-PLA, spiral vase |
-| `FlikWing_2_Body_LW-PLA_normal.3mf` | Body front and rear, canopy, winglet tip caps, optional printed winglets (5 plates) | LW-PLA, 1 wall + 3 % infill |
-| `FlikWing_3_Hard-parts_PLA.3mf` | Nose; battery deck + O4 Lite tray + FC plate; skid, motor mount, horns, servo covers; joint keys (4 plates) | PLA+ |
-| `FlikWing_4_Hinge-links_TPU.3mf` | Hinge links (1 plate) | TPU |
+| `FlikkWing_1_Wings_LW-PLA_spiral-vase.3mf` | Inner wings, outer wings (4 plates) | LW-PLA, spiral vase |
+| `FlikkWing_2_Body_LW-PLA_normal.3mf` | Body front and rear, canopy, winglet tip caps, optional printed winglets (5 plates) | LW-PLA, 1 wall + 3 % infill |
+| `FlikkWing_3_Hard-parts_PLA.3mf` | Nose; battery deck + O4 Lite tray + FC plate; skid, motor mount, horns, servo covers; joint keys (4 plates) | PLA+ |
+| `FlikkWing_4_Hinge-links_TPU.3mf` | Hinge links (1 plate) | TPU |
 
 Baked in: Bambu Lab A1, 0.4 mm nozzle, Textured PEI plate, the A1's own start routine, and Bambu's presets
 PLA Aero (220 °C, flow 0.6) for the foam parts, eSUN PLA+ for the hard parts and TPU 95A. With another LW-PLA, change the filament
@@ -110,7 +110,7 @@ The full list with screws and glue is in the build guide.
 | `out/step/` | STEP files in flying position. The four wing panels are zipped; the full assembly is not included |
 | `out/winglet_template.dxf` | 1:1 cutting template for the sheet winglets |
 | `preview/` | `build.html` (build steps), `index.html` (assembly viewer) |
-| `cad/` | Parametric CadQuery source: `geom.py` (measured planform, airfoil, pod), `flikwing_params.py` (hardware, layout), `flikwing.py` (parts), `massprops.py` (weight and CG) |
+| `cad/` | Parametric CadQuery source: `geom.py` (measured planform, airfoil, pod), `flikkwing_params.py` (hardware, layout), `flikkwing.py` (parts), `massprops.py` (weight and CG) |
 | `tools/` | Bambu projects, viewer, build steps, renders, photo overlay |
 | `reference/photos/` | The photos of the real Flik the shape was measured from |
 | `docs/images/` | Pictures used here |
@@ -122,7 +122,7 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python cadquery
 ```
 
 ```bash
-.venv/bin/python cad/flikwing.py
+.venv/bin/python cad/flikkwing.py
 ```
 
 ```bash
@@ -133,7 +133,7 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python cadquery
 .venv/bin/python cad/massprops.py && .venv/bin/python tools/hardware.py && .venv/bin/python tools/build_viewer.py && .venv/bin/python tools/build_steps.py && .venv/bin/python tools/render.py && .venv/bin/python tools/photo_overlay.py
 ```
 
-The measured planform and pod are in `cad/geom.py`, hardware sizes in `cad/flikwing_params.py`. The build asserts
+The measured planform and pod are in `cad/geom.py`, hardware sizes in `cad/flikkwing_params.py`. The build asserts
 that the battery, the O4 Lite under the deck and the FC stack fit, that skins around the spar, servo and wire
 channel are at least 1.2 mm, that no hinge link touches the horn pocket or the split keys, and checks every vase
 part layer by layer. `FW_ONLY=wing` builds and checks only the wing (about 2 minutes); a full build takes about

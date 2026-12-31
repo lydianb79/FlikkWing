@@ -57,7 +57,7 @@ def main():
     hx = [px(G.hinge_x(y), y) for y in (G.ELEVON[0], G.ELEVON[1])]
     d.line(hx, fill=(40, 200, 255), width=4)
     d.line([(cx - (p[0] - cx), p[1]) for p in hx], fill=(40, 200, 255), width=4)
-    d.text((30, 30), "red: FlikWing 483 model planform   blue: elevon hinge line   photo: real Flik, underside", fill=(255, 255, 255))
+    d.text((30, 30), "red: FlikkWing 483 model planform   blue: elevon hinge line   photo: real Flik, underside", fill=(255, 255, 255))
     dest = os.path.join(ROOT, "docs", "images", "photo_overlay.png")
     out.resize((out.width // 2, out.height // 2)).save(dest)
     print(dest, "scale %.2f px/mm" % s)

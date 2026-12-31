@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build preview/index.html (interactive assembly viewer) from out/parts.json + out/hardware.json.
 
-Run after cad/flikwing.py and tools/hardware.py:   .venv/bin/python tools/build_viewer.py
+Run after cad/flikkwing.py and tools/hardware.py:   .venv/bin/python tools/build_viewer.py
 """
 import json
 import os

@@ -2,7 +2,7 @@
 """Build preview/build.html: the illustrated step-by-step assembly guide (format from the AngelWing project).
 
 Each step shows the real CAD parts: what is already built in grey, the parts added in this step in
-colour, sliding into place, with labels.   Run after cad/flikwing.py:  .venv/bin/python tools/build_steps.py
+colour, sliding into place, with labels.   Run after cad/flikkwing.py:  .venv/bin/python tools/build_steps.py
 """
 import json
 import os
@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "cad"))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import geom as G  # noqa: E402
-import flikwing_params as P  # noqa: E402
+import flikkwing_params as P  # noqa: E402
 import massprops as MP  # noqa: E402
 from hardware import M as HM  # noqa: E402
 

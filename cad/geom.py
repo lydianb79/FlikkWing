@@ -1,4 +1,4 @@
-"""FlikWing 483 - master geometry (pure python, no CAD kernel).
+"""FlikkWing 483 - master geometry (pure python, no CAD kernel).
 
 Printable replica of the Alight Wing Flik. The planform, the pod and the elevon and winglet layout were measured
 from photographs of a real Flik (reference/photos/, scale from the 483 mm span; the measured nose-to-motor

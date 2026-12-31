@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Simple meshes of the non-printed parts (electronics, spar, motor) in flying position -> out/hardware.json.
-Used by tools/render.py and tools/build_viewer.py.   Run after cad/flikwing.py."""
+Used by tools/render.py and tools/build_viewer.py.   Run after cad/flikkwing.py."""
 import json
 import os
 import sys
@@ -9,7 +9,7 @@ from math import sin, cos, pi, sqrt, radians
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "cad"))
 import geom as G  # noqa: E402
-import flikwing_params as P  # noqa: E402
+import flikkwing_params as P  # noqa: E402
 import massprops as MP  # noqa: E402
 
 
@@ -103,7 +103,7 @@ def hardware(data, pack=P.REF_PACK):
         a = 2 * pi * k / 3 + pi / 2
         mot.cyl((x1 + 29, 0, zc), (x1 + 29 + 3 * sin(a) * 0, 37 * cos(a), zc + 37 * sin(a)), 3.0, n=8)
     out.append(mot)
-    import flikwing as FW
+    import flikkwing as FW
     wl = M("Winglets (2 mm coroplast)", (0.20, 0.35, 0.75), (0, 0, 0))
     y0 = G.F + P.WINGLET["flange"]
     for sg in (-1, 1):

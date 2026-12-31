@@ -13,6 +13,6 @@ out/wing_body_debug.brep
 # STEP files above GitHub's 100 MB limit: the wing panels are committed as .zip, the assembly is regenerated
 out/step/03_wing_*_LW-PLA-VASE.step
 out/step/04_wing_*_LW-PLA-VASE.step
-out/step/FlikWing_assembly.step
+out/step/FlikkWing_assembly.step
 out/slice*.log
 out/mass.txt

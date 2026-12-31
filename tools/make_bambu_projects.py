@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FlikWing 483 (method from the AngelWing project). Pack the STLs into Bambu Studio projects (.3mf) for the A1, one project per material / print mode,
+"""FlikkWing 483 (method from the AngelWing project). Pack the STLs into Bambu Studio projects (.3mf) for the A1, one project per material / print mode,
 with the print settings baked in and one or more plates each. Every project is then sliced once with
 Bambu Studio's own command line, so what lands in projects/ is a file Bambu Studio wrote itself.
 
@@ -37,14 +37,14 @@ WINGLET_SET = {"wall_loops": "2", "top_shell_layers": "3", "bottom_shell_layers"
                "brim_width": "3"}
 PROJECTS = {
     "1_Wings_LW-PLA_spiral-vase": dict(
-        title="FlikWing 483 - 1 Wings (LW-PLA, spiral vase mode)",
+        title="FlikkWing 483 - 1 Wings (LW-PLA, spiral vase mode)",
         process="0.24mm Draft @BBL A1", filament="Bambu PLA Aero @BBL A1", settings=VASE,
         plates=[("Inner wing RIGHT", [("LW-PLA-VASE/03_wing_inner_R", 1, {}, "Inner wing right", "03_wing_inner")]),
                 ("Inner wing LEFT", [("LW-PLA-VASE/03_wing_inner_L", 1, {}, "Inner wing left", None)]),
                 ("Outer wing RIGHT", [("LW-PLA-VASE/04_wing_outer_R", 1, {}, "Outer wing right", "04_wing_outer")]),
                 ("Outer wing LEFT", [("LW-PLA-VASE/04_wing_outer_L", 1, {}, "Outer wing left", None)])]),
     "2_Body_LW-PLA_normal": dict(
-        title="FlikWing 483 - 2 Body (LW-PLA, normal mode: 1 wall + 3 % infill)",
+        title="FlikkWing 483 - 2 Body (LW-PLA, normal mode: 1 wall + 3 % infill)",
         process="0.24mm Draft @BBL A1", filament="Bambu PLA Aero @BBL A1",
         settings=dict({"wall_loops": "1", "top_shell_layers": "2", "bottom_shell_layers": "2", "sparse_infill_density": "3%",
                        "sparse_infill_pattern": "gyroid", "brim_type": "outer_only", "brim_width": "8", "enable_support": "0",
@@ -57,7 +57,7 @@ PROJECTS = {
                 ("OPTIONAL printed winglets (+10 g)", [("LW-PLA/04d_winglet_printed_R_optional", 1, WINGLET_SET, "Printed winglet right", None),
                                                       ("LW-PLA/04d_winglet_printed_L_optional", 1, WINGLET_SET, "Printed winglet left", None)])]),
     "3_Hard-parts_PLA": dict(
-        title="FlikWing 483 - 3 Hard parts and trays (PLA+)",
+        title="FlikkWing 483 - 3 Hard parts and trays (PLA+)",
         process="0.20mm Standard @BBL A1", filament="eSUN PLA+ @BBL A1",      # PLA+ (use Bambu PLA Tough+ @BBL A1 for Tough+)
         settings={"wall_loops": "3", "top_shell_layers": "4", "bottom_shell_layers": "4", "sparse_infill_density": "100%",
                   "sparse_infill_pattern": "zig-zag", "enable_support": "0", "brim_type": "auto_brim"},
@@ -74,7 +74,7 @@ PROJECTS = {
                   ("PLA/11c_servo_cover_R", 1, {}, "Servo cover right", None), ("PLA/11c_servo_cover_L", 1, {}, "Servo cover left", None)]),
                 ("18 joint keys", [("PLA/12_joint_key_x16", 18, {}, "Joint key", None)])]),
     "4_Hinge-links_TPU": dict(
-        title="FlikWing 483 - 4 Hinge links (TPU)",
+        title="FlikkWing 483 - 4 Hinge links (TPU)",
         process="0.20mm Standard @BBL A1", filament="Bambu TPU 95A @BBL A1",
         settings={"wall_loops": "2", "sparse_infill_density": "100%", "sparse_infill_pattern": "zig-zag", "enable_support": "0"},
         plates=[("10 hinge links", [("TPU/14_hinge_link_x8", 10, {}, "Hinge link", None)])]),
@@ -160,7 +160,7 @@ NS = ('xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:B
       'xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06" requiredextensions="p"')
 
 
-def write_project(path, plates, project_settings, title="FlikWing 483"):
+def write_project(path, plates, project_settings, title="FlikkWing 483"):
     """plates: list of lists of dict(name, verts, tris, pos=(x, y), settings)."""
     n_plates = len(plates)
     cols = math.ceil(math.sqrt(n_plates))
@@ -348,7 +348,7 @@ def main():
         raw = os.path.join(work, "raw.3mf")
         write_project(raw, plates, settings, proj["title"])
         # 3. slice every plate with Bambu Studio itself and keep the file it writes
-        final = "FlikWing_%s.3mf" % key
+        final = "FlikkWing_%s.3mf" % key
         code, log = run_cli(["--slice", "0", "--outputdir", DEST, "--export-3mf", final, raw], work)
         ok = code == 0 and os.path.exists(os.path.join(DEST, final))
         for junk in os.listdir(DEST):                    # the CLI also drops loose g-code next to the project

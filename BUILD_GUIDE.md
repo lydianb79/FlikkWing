@@ -1,4 +1,4 @@
-# FlikWing 483 – print & build guide
+# FlikkWing 483 – print & build guide
 
 Printable replica of the Alight Wing Flik: 483 mm span, pusher, DJI O4 Lite inside the pod, SpeedyBee F405 Wing
 Mini, 1404 motor, balanced for a Tattu 3S 750 (58 × 31 × 21 mm). The planform, pod and elevon/winglet layout were
@@ -32,7 +32,7 @@ shows the parts being added, sliding into place, with labels. This document is t
 | `out/winglet_template.dxf` | 1:1 cutting template for the winglets |
 | `preview/build.html` | **Step-by-step visual assembly guide** (12 steps) |
 | `preview/index.html` | 3D assembly viewer (explode, X-ray, hide parts) |
-| `cad/` | Parametric source. Change a number in `cad/flikwing_params.py`, then run `.venv/bin/python cad/flikwing.py` |
+| `cad/` | Parametric source. Change a number in `cad/flikkwing_params.py`, then run `.venv/bin/python cad/flikkwing.py` |
 | `tools/make_bambu_projects.py` | Rebuilds and re-slices the four projects and checks every vase layer |
 
 ## 2. Parts to print
@@ -44,20 +44,20 @@ plate has already been sliced once by Bambu Studio. Times and weights are the sl
 
 | Project | Plate | Content | Time | Filament |
 |---|---|---|---|---|
-| `FlikWing_1_Wings_LW-PLA_spiral-vase` | 1 | Inner wing RIGHT | 1 h 24 | 11.7 g |
+| `FlikkWing_1_Wings_LW-PLA_spiral-vase` | 1 | Inner wing RIGHT | 1 h 24 | 11.7 g |
 |  | 2 | Inner wing LEFT | 1 h 24 | 11.7 g |
 |  | 3 | Outer wing RIGHT | 1 h 01 | 7.7 g |
 |  | 4 | Outer wing LEFT | 1 h 01 | 7.7 g |
-| `FlikWing_2_Body_LW-PLA_normal` | 1 | Body FRONT | 2 h 52 | 21.8 g |
+| `FlikkWing_2_Body_LW-PLA_normal` | 1 | Body FRONT | 2 h 52 | 21.8 g |
 |  | 2 | Body REAR | 3 h 03 | 24.0 g |
 |  | 3 | Canopy | 2 h 41 | 23.8 g |
 |  | 4 | Winglet tip caps | 22 min | 2.1 g |
 |  | 5 | OPTIONAL printed winglets (+10 g) | 1 h 02 | 12.2 g |
-| `FlikWing_3_Hard-parts_PLA` | 1 | Nose (15 % infill) | 38 min | 12.0 g |
+| `FlikkWing_3_Hard-parts_PLA` | 1 | Nose (15 % infill) | 38 min | 12.0 g |
 |  | 2 | Battery tray + O4 Lite tray + FC plate | 36 min | 10.8 g |
 |  | 3 | Skid, motor mount, horns | 43 min | 14.7 g |
 |  | 4 | 18 joint keys | 20 min | 5.6 g |
-| `FlikWing_4_Hinge-links_TPU` | 1 | 10 hinge links | 12 min | 1.2 g |
+| `FlikkWing_4_Hinge-links_TPU` | 1 | 10 hinge links | 12 min | 1.2 g |
 
 About 16 hours of printing in total (without the optional plate), including the A1's own start routine.
 
@@ -261,7 +261,7 @@ the O4, also under the deck) → FC plate. Nothing sits on top of the canopy.
 
 1. **Camera.** Push the O4 Lite camera into the nose pocket from behind until its front sits about 2 mm
    **behind** the nose tip, and fix it with hot glue. The pocket is tilted up 15° and is 10.9 × 16.9 mm;
-   sources disagree on the exact camera size, so measure yours first (`CAM` in `cad/flikwing_params.py`).
+   sources disagree on the exact camera size, so measure yours first (`CAM` in `cad/flikkwing_params.py`).
 2. **O4 Lite tray.** The O4 Lite has its camera connector on one side of the board. **Turn the air unit (in 90° steps
    on the square hole pattern) so that this side faces forward, towards the nose.** Screw it onto the four 1.5 mm posts
    (M2 × 5 self-tapping) and plug the camera in. The cable then runs straight back from the camera through the tunnel
@@ -335,7 +335,7 @@ LW-PLA is not foaming enough.
 | Option | Saves | Effect on the CG |
 |---|---|---|
 | Lighter motor (1204–1303, 11–13 g) instead of the 1404 (≈ 20 g) | 7–9 g | Strongly nose-heavier: the pack moves further back on the scale. Less top speed |
-| Carbon tube Ø4 × 2.5 mm instead of Ø5 × 3 mm (`SPAR` in `cad/flikwing_params.py`) | ≈ 3 g | Slightly nose-heavier. Less stiff |
+| Carbon tube Ø4 × 2.5 mm instead of Ø5 × 3 mm (`SPAR` in `cad/flikkwing_params.py`) | ≈ 3 g | Slightly nose-heavier. Less stiff |
 | Depron winglets instead of coroplast | ≈ 3 g | Nose-heavier |
 | Tune the LW-PLA: a well-foamed print (flow 0.45–0.50) weighs 10–20 % less than the slicer figure | 10–20 g | Wings and body are mostly behind the CG: nose-heavier |
 

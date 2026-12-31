@@ -15,7 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import geom as G  # noqa: E402
-import flikwing_params as P  # noqa: E402
+import flikkwing_params as P  # noqa: E402
 
 LW_WALL = 0.4 * 0.50 * 1.24 / 10      # g per cm2 of surface
 LW_INFILL = 0.03 * 0.50 * 1.24        # g per cm3 of enclosed volume

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlikWing 483 assembly</title>
+<title>FlikkWing 483 assembly</title>
 <style>
   :root { --acc: #f5a02a; }
   html, body { margin: 0; height: 100%; overflow: hidden; font: 13px/1.45 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #e8edf4; }
@@ -88,7 +88,7 @@ const P = DATA.parts.map(upload);
 const rgb = c => `rgb(${c.map(x => Math.round(x * 255)).join(',')})`;
 const g = DATA.geo, m = DATA.mass;
 document.getElementById('info').innerHTML =
-  `<h1>FlikWing · <span>483</span></h1><p class="tag">Printable CAD assembly – drag to orbit, slide to explode</p>` +
+  `<h1>FlikkWing · <span>483</span></h1><p class="tag">Printable CAD assembly – drag to orbit, slide to explode</p>` +
   `<table><tr><td>Wingspan</td><td>${g.span} mm</td></tr><tr><td>Wing area</td><td>${g.area_dm2} dm²</td></tr>` +
   `<tr><td>MAC / neutral point</td><td>${g.mac} / ${g.x_np} mm</td></tr>` +
   `<tr><td>Est. flying weight (${m.pack})</td><td>≈ ${m.total} g</td></tr><tr><td>Est. wing loading</td><td>≈ ${m.wing_loading} g/dm²</td></tr>` +
